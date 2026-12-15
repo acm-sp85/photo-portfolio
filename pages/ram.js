@@ -123,7 +123,7 @@ export default function Ram({ imageKeys, imageBase }) {
           consider how our imperfect memories shape our identity.
         </p>
         <p className={styles.ram__poolSize}>
-          {imageKeys.length} images in pool
+          {imageKeys.length}
         </p>
       </div>
     </div>
