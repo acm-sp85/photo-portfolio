@@ -371,19 +371,75 @@ $color-primary: #f3a200;
 .about__container {
   display: grid;
   grid-template-columns: 75vw 25vw;
+  min-height: 100vh;
+  align-items: start;
 
   @media (max-width: 750px) {
     display: block;
+    padding-bottom: 48px;
+  }
+}
+
+.about__body {
+  padding: 110px 60px 60px;
+  max-width: 900px;
+
+  @media (max-width: 750px) {
+    padding: 96px 24px 32px;
   }
 }
 
 .about__text {
-  color: rgba(90, 90, 90, 0.65);
-  font-size: 1.5rem;
-  line-height: 1.9;
+  color: rgba(90, 90, 90, 0.72);
+  font-size: 1.25rem;
+  line-height: 1.75;
+  margin: 0 0 1.4rem;
+  text-align: left;
 
-  padding: 50px;
+  @media (max-width: 750px) {
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
 }
+
+.about__section {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(90, 90, 90, 0.16);
+}
+
+.about__heading {
+  color: rgba(90, 90, 90, 0.85);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 0.85rem;
+}
+
+.about__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1.75rem;
+  color: rgba(90, 90, 90, 0.68);
+  font-size: 0.98rem;
+  line-height: 1.5;
+
+  @media (max-width: 750px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about__subtext {
+  color: rgba(90, 90, 90, 0.68);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
 .about__contact {
   color: rgba(90, 90, 90, 0.65);
   font-size: 1rem;
@@ -394,13 +450,18 @@ $color-primary: #f3a200;
 }
 
 .about__right {
-  height: 100vh;
-  @media (max-width: 750px) {
-    height: auto;
-  }
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
   display: grid;
   justify-content: center;
   align-items: center;
+
+  @media (max-width: 750px) {
+    min-height: auto;
+    position: static;
+    margin-top: 24px;
+  }
 }
 
 .about__right__top {
@@ -409,14 +470,15 @@ $color-primary: #f3a200;
 .about__right__bottom {
   text-align: left;
   margin-top: 300px;
-}
-.about__left {
-  height: 100vh;
 
-  display: grid;
+  @media (max-width: 750px) {
+    margin-top: 0;
+  }
+}
+
+.about__left {
+  display: flex;
   justify-content: center;
-  align-items: center;
-  text-align: justify;
 }
 
 //-----------------------------
