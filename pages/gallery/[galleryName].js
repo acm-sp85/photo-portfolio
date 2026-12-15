@@ -17,7 +17,6 @@ export default function Gallery({ images, nextCursor, folders, grid }) {
       {width < 750 && (
         <ImageGallery
           images={images}
-          filename={filename}
           folder={folder}
           grid={true}
         />

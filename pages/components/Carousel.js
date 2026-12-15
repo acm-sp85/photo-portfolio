@@ -34,6 +34,20 @@ export default function Carousel({
   };
 
   useEffect(() => {
+    if (!images || images.length < 2 || counter < 0) return;
+
+    const nextIndex = (counter + 1) % images.length;
+    const prevIndex = (counter - 1 + images.length) % images.length;
+
+    [images[nextIndex]?.image, images[prevIndex]?.image].forEach((src) => {
+      if (src) {
+        const img = new window.Image();
+        img.src = src;
+      }
+    });
+  }, [counter, images]);
+
+  useEffect(() => {
     const keyDownHandler = (e) => {
       if (e.code === 'ArrowRight') {
         goRight();
@@ -71,7 +85,7 @@ export default function Carousel({
             <CldImage
               width="1500"
               height="1500"
-              loading="lazy"
+              priority
               objectFit="contain"
               sizes="(min-width: 480px) 50vw , (min-width: 728px) 33vw, (min-width: 976px) 25vw"
               style={{

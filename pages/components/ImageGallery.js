@@ -72,33 +72,34 @@ export default function ImageGallery(props) {
           >
             <Masonry gutter="80px">
               {photos &&
-                photos.map((image) => {
+                photos.map((image, index) => {
                   startingPoint++;
                   return (
-                    <>
-                      <Image
-                        width="500"
-                        height="500"
-                        loading="lazy"
-                        // sizes="(min-width: 480px) 50vw , (min-width: 728px) 33vw, (min-width: 976px) 25vw"
-                        style={{
-                          height: 'auto',
-                          width: 'auto',
-                          cursor: 'pointer',
-                        }}
-                        src={image.image}
-                        filename={image.filename}
-                        folder={regex.exec(image.folder)}
-                        key={image.id}
-                        alt={startingPoint} //adding a counter to be know which image we clicked
-                        onClick={(e) => {
-                          setStartingPoint(e.target.alt);
-                          console.log(scrollPosition);
-                          setY(scrollPosition);
-                          gridSwitch();
-                        }}
-                      />
-                    </>
+                    <Image
+                      width="500"
+                      height="500"
+                      priority={index === 0}
+                      loading={
+                        index === 0 ? undefined : index < 6 ? 'eager' : 'lazy'
+                      }
+                      // sizes="(min-width: 480px) 50vw , (min-width: 728px) 33vw, (min-width: 976px) 25vw"
+                      style={{
+                        height: 'auto',
+                        width: 'auto',
+                        cursor: 'pointer',
+                      }}
+                      src={image.image}
+                      filename={image.filename}
+                      folder={regex.exec(image.folder)}
+                      key={image.id}
+                      alt={startingPoint} //adding a counter to be know which image we clicked
+                      onClick={(e) => {
+                        setStartingPoint(e.target.alt);
+                        console.log(scrollPosition);
+                        setY(scrollPosition);
+                        gridSwitch();
+                      }}
+                    />
                   );
                 })}
             </Masonry>
